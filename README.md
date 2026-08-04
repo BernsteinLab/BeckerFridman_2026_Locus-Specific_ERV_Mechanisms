@@ -1,1 +1,71 @@
-# BeckerFridman_2025_Locus-Specific_ERV_Mechanisms
+# Genomic sources and regulatory determinants of tumor-specific endogenous retrovirus activation
+
+Analysis code for Becker J.S.\*, Fridman D.\*, Jiang Q., Natarajan M., Dong K., Sun G., Lippincott I.E.,
+Clauser K.R., Sellars M.C., Burn A., Casaní-Galdón S., Mattei E., Shoresh N., Wu C.J., Abelin J.G.,
+Carr S.A., Burns K.H., Kaelin W.G. Jr., Bernstein B.E. (2025). \*Equal contribution.
+
+## Summary
+
+Endogenous retroviruses (ERVs) are repetitive elements whose transcriptional reactivation is
+implicated in cancer, autoimmunity, and aging. Yet the role of individual ERVs in disease has been
+difficult to ascertain given their abundance and repetitive nature. Here, we describe a targeted
+long-read sequencing method that measures the sequence, methylation, and accessibility of thousands
+of ERVs from families expressed in cancer. Remarkably, we find that only a minor fraction of ERVs,
+~1% in any given cancer line, have accessible promoters that initiate transcription. Their activity
+is explained by sequence motifs for lineage- and growth-related transcription factors, lost from
+closely related family members, and by permissive chromatin. We show that transcripts initiated from
+competent ERV promoters are translated into antigenic peptides and predict immune infiltration.
+Together, we identify a small subset of ERVs loci that likely drive tumor immunogenicity and their
+regulatory determinants in cancer, which could guide development of clinical biomarkers and
+immunotherapies.
+
+## Contents
+
+**ERV NanoMAP**
+- `Guide_Design_Pipeline_for_NanoMAP_library/` — design of the pooled 64-sgRNA library targeting 9 ERV clades
+- `ERV_NanoMAP_analysis/Basecalling/` — WDL workflows for GPU basecalling (Dorado, Guppy)
+- `ERV_NanoMAP_analysis/R10.4.1_Post-basecalling_Pipeline/` — read filtering, CpG/GpC methylation calling, covered-domain calling, accessibility signal, per-ERV promoter accessibility z-scores; `example_R10.4.1.sh` runs the full pipeline
+- `ERV_NanoMAP_analysis/R9.4.1_Post-basecalling_Pipeline/` — equivalent pipeline for R9.4.1 chemistry (Nanopolish), plus methylation visualization
+- `.../annotations/` — custom hg38 ERV provirus annotations (stitched RepeatMasker `-int` repeats with flanking LTRs), 5'LTRs, and promoter windows
+- `ERV_NanoMAP_analysis/Statistics_NanoMAP_Coverage/` — assay QC (read lengths, on-target rates, coverage)
+- `Sequence_Correction_using_Variants/` — NanoMAP-corrected reference genomes and per-ERV sequences from Clair3 variants
+
+**Sequence and motif analysis**
+- `MSA_and_Phylogenetic_Analysis/` — MAFFT/PRANK alignment and ML phylogeny of HERVH LTR7-type 5'LTRs
+- `Competent_annotation/` — BLAST identification of the 44 bp LTR7 insertion and classification of competent HERVH and solo-LTR7 loci by intact KLF/TEAD motifs
+- `Sequence_Variation_Rate_from_Consensus/` — per-nucleotide variation relative to the accessible-locus consensus
+- `AP1_Motif_Analysis/` — FIMO AP-1 motif calling in HERVIP (LTR10) promoters vs. accessibility
+- `Custom_ORF_database/` — ORF translation of corrected ERV sequences for immunopeptidomics search
+- `mappability/` — Umap k100 mappability over ERV promoters
+
+**Sequence-to-function deep learning**
+- `ChromBPNet/` — bias-factorized ChromBPNet models trained on ENCODE ATAC-seq (HCT116, A549): input preprocessing, Tn5 bias and bias-corrected model training, and predicted accessibility and DeepSHAP contribution scores over ERV promoters on NanoMAP-corrected genomes; `example_ChromBPNet.sh` runs the full pipeline
+- `ChromBPNet/*.ipynb` — BED10 prediction windows over ERV 5' ends and upstream sequence; nucleotide contribution logos for seqlet identification and JASPAR motif matching
+
+**RNA and chromatin analysis**
+- `alignment_and_filtering/` — STAR (TE-optimized) and Bowtie2 mapping with post-alignment processing
+- `ATAC/` — unique-read peak calling and ATAC signal over ERV promoters
+- `LongReadRNA_Analysis/` — PacBio Iso-Seq pipeline and quantification of ERV-initiated transcripts
+- `SalmonTE/` — family-level TE quantification in CCLE lines
+- `DNMT1i_Analysis/` — DESeq2 and figures for DNMT1 inhibitor (GSK3685032) vs. DMSO
+- `TCGA_RNA_analysis/` — GDC download, reprocessing, featureCounts over ERVs and RefSeq exons, aggregate TPM across competent HERVH loci
+
+**Genetics and tumor immunity**
+- `ImmuneQTL_analysis/` — ERV recombination polymorphisms from the Human Pangenome, LD proxy SNP identification, TCGA genotype–immune infiltration analysis, and per-cohort GSEA
+
+## Data availability
+
+ERV NanoMAP sequencing data are deposited in GEO under accession
+[GSE311293](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE311293). Archived code, NanoMAP
+sequence variants (VCF), and NanoMAP-corrected ERV sequences (FASTA) for HCT116 and A549 are
+available on Zenodo ([10.5281/zenodo.17849168](https://doi.org/10.5281/zenodo.17849168)). Public
+datasets reanalyzed here are listed in the STAR Methods Key Resources Table.
+
+## Notes
+
+Shell pipelines were written for the Broad Institute UGER cluster and contain scheduler directives
+and absolute paths that must be edited for use elsewhere. Notebooks are Python with R steps
+(DESeq2, GSVA) and operate on tables produced by the upstream pipelines. Tool versions are
+specified in the STAR Methods.
+
+Correspondence: bradley_bernstein@dfci.harvard.edu
