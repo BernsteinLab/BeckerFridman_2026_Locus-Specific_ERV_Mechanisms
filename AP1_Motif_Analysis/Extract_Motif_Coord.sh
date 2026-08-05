@@ -42,6 +42,8 @@ while [[ $# -gt 0 ]]; do
 	esac
 done
 
+source "$(dirname "$0")/config.sh"
+
 # Make directory for intermediate files
 mkdir ${outdir}/intermediate_files
 
@@ -52,7 +54,7 @@ bedtools getfasta -fi ${ref} -bed ${features} -fo ${outdir}/intermediate_files/f
 fimo --max-strand --oc ${outdir}/intermediate_files ${motif} ${outdir}/intermediate_files/features.fasta
 
 # Convert fimo to BED
-python /seq/epiprod02/dfridman/Bernstein_lab/scripts/FIMO_to_BED.py --FIMO_path ${outdir}/intermediate_files/fimo.tsv --out ${outdir}/intermediate_files/fimo_motif_match.bed
+python ${FIMO_TO_BED} --FIMO_path ${outdir}/intermediate_files/fimo.tsv --out ${outdir}/intermediate_files/fimo_motif_match.bed
 
 # Sort output
 sort -k1,1 -k2,2n ${outdir}/intermediate_files/fimo_motif_match.bed > ${outdir}/intermediate_files/fimo_motif_match.sorted.bed

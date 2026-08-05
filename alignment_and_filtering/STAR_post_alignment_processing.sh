@@ -32,12 +32,13 @@ echo "Usage: $0 [BAM file produced by STAR]"
 exit
 fi
 
+source "$(dirname "$0")/config.sh"
+
 # Required dotkits and software paths
 reuse -q Python-3.6
 reuse -q Samtools
 reuse -q BEDTools
 reuse -q Picard-Tools
-picard=/seq/software/picard-public/current/picard.jar
 
 if [[ $1 =~ "single.bam" ]]
 then
@@ -52,7 +53,7 @@ samtools view -h -F 256 -q 255 $bamfile | samtools sort -@ 4 | samtools view -bS
 wait
 
 # mark PCR duplicates using Picard
-java -Xmx4g -jar $picard MarkDuplicates INPUT=$uniqueFile\_single.sorted.bam OUTPUT=$uniqueFile\_single_DupsRemoved.sorted.bam METRICS_FILE=$uniqueFile\_single_DuplicationMetrics.txt REMOVE_DUPLICATES=true ASSUME_SORTED=true TMP_DIR=$uniqueFile\_tmp_dir
+java -Xmx4g -jar ${PICARD_JAR} MarkDuplicates INPUT=$uniqueFile\_single.sorted.bam OUTPUT=$uniqueFile\_single_DupsRemoved.sorted.bam METRICS_FILE=$uniqueFile\_single_DuplicationMetrics.txt REMOVE_DUPLICATES=true ASSUME_SORTED=true TMP_DIR=$uniqueFile\_tmp_dir
 wait
 
 # delete temporary directories
@@ -77,7 +78,7 @@ samtools sort -@ 4 -m 4G $bamfile -o $uniqueFile\_pair.sorted.bam
 wait
 
 # Remove PCR duplicates using Picard
-java -Xmx4g -jar $picard MarkDuplicates INPUT=$uniqueFile\_pair.sorted.bam OUTPUT=$uniqueFile\_pair_DupsRemoved.sorted.bam METRICS_FILE=$uniqueFile\_pair_metrics.txt REMOVE_DUPLICATES=true ASSUME_SORTED=true TMP_DIR=$uniqueFile\_tmp_dir
+java -Xmx4g -jar ${PICARD_JAR} MarkDuplicates INPUT=$uniqueFile\_pair.sorted.bam OUTPUT=$uniqueFile\_pair_DupsRemoved.sorted.bam METRICS_FILE=$uniqueFile\_pair_metrics.txt REMOVE_DUPLICATES=true ASSUME_SORTED=true TMP_DIR=$uniqueFile\_tmp_dir
 wait
 
 # delete temporary directories

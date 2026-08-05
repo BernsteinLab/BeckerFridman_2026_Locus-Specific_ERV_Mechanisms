@@ -25,6 +25,8 @@ echo "Usage: '$0' genome file p_or_s (use 4 core)"
 exit
 fi
 
+source "$(dirname "$0")/config.sh"
+
 input_bam=$1
 primer_set=$2
 out=$3
@@ -46,8 +48,6 @@ cleanup_tmpdir() {
 
 trap cleanup_tmpdir EXIT
 
-ref=/seq/epiprod02/dfridman/Bernstein_lab/genome_reference/hg38/hg38.fa
-
 echo "processing ${primer_set} ${out}/${file_prefix}.movieX.flnc.bam"
 isoseq refine ${input_bam} ${primer_set} ${out}/${file_prefix}.movieX.flnc.bam --require-polya
 
@@ -55,10 +55,10 @@ echo "processing ${out}/${file_prefix}.movieX.flnc.bam ${out}/${file_prefix}.clu
 isoseq cluster2 ${out}/${file_prefix}.movieX.flnc.bam ${out}/${file_prefix}.clustered.bam
 
 echo "processing ${out}/${file_prefix}.all_reads.mapped.bam"
-pbmm2 align --preset ISOSEQ --sort ${out}/${file_prefix}.movieX.flnc.bam ${ref} ${out}/${file_prefix}.all_reads.mapped.bam
+pbmm2 align --preset ISOSEQ --sort ${out}/${file_prefix}.movieX.flnc.bam ${GENOME} ${out}/${file_prefix}.all_reads.mapped.bam
 
 echo "processing ${out}/${file_prefix}.mapped.bam"
-pbmm2 align --preset ISOSEQ --sort ${out}/${file_prefix}.clustered.bam ${ref} ${out}/${file_prefix}.consensus.mapped.bam
+pbmm2 align --preset ISOSEQ --sort ${out}/${file_prefix}.clustered.bam ${GENOME} ${out}/${file_prefix}.consensus.mapped.bam
 
 echo "processing ${out}/${file_prefix}.collapsed.gff"
 isoseq collapse --do-not-collapse-extra-5exons --max-5p-diff 100 --max-3p-diff 100 ${out}/${file_prefix}.consensus.mapped.bam ${out}/${file_prefix}.movieX.flnc.bam ${out}/${file_prefix}.collapsed.max100.gff

@@ -31,13 +31,15 @@ case "$1" in
 esac
 done
 
+source "$(dirname "$0")/config.sh"
+
 for file in "$directory"*_counts.txt; do
     echo "Processing $file"
     fout=$(basename "$file")
     out_prefix="${fout%_counts.txt}"
     out_prefix="${out_prefix}_${erv_family_name}"
     # Compute aggregate locus TPM
-    python /seq/epiprod02/dfridman/Bernstein_lab/scripts/TCGA_analysis_pipeline/aggregate_locus_TPM.py \
+    python ${AGGREGATE_LOCUS_TPM_SCRIPT} \
         --Counts "$file" \
         --Loci "$locus_file" \
         --out_dir "$output_dir" \

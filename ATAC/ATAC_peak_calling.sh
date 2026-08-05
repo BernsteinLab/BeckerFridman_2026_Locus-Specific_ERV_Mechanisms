@@ -27,8 +27,7 @@ fi
 
 input_bam=$1
 outdir=$2
-chrsz=/seq/epiprod02/dfridman/Bernstein_lab/public_datasets/GRCh38_EBV.chrom.sizes.tsv
-software_dir=/seq/epiprod02/dfridman/Bernstein_lab/software/UCSC_commands/
+source "$(dirname "$0")/config.sh"
 
 cd ${outdir}
 mkdir intermediate_files
@@ -57,7 +56,7 @@ macs2 bdgcmp \
   -m ppois \
   --o-prefix ${outdir}/ATAC_unique_read_filt_pvalue
 
-bedtools slop -i ${outdir}/ATAC_unique_read_filt_pvalue_ppois.bdg -g ${chrsz} -b 0 | ${software_dir}/bedClip stdin ${chrsz} ${outdir}/ATAC_unique_read_filt_pvalue.signal.bedgraph
+bedtools slop -i ${outdir}/ATAC_unique_read_filt_pvalue_ppois.bdg -g ${CHROM_SIZES} -b 0 | ${SOFTWARE_DIR}/bedClip stdin ${CHROM_SIZES} ${outdir}/ATAC_unique_read_filt_pvalue.signal.bedgraph
 rm ${outdir}/ATAC_unique_read_filt_pvalue_ppois.bdg
 sort -k1,1 -k2,2n ${outdir}/ATAC_unique_read_filt_pvalue.signal.bedgraph > ${outdir}/ATAC_unique_read_filt_pvalue.signal.sorted.bedgraph
 rm ${outdir}/ATAC_unique_read_filt_pvalue.signal.bedgraph
@@ -68,7 +67,7 @@ macs2 bdgcmp \
   -m FE \
   --o-prefix ${outdir}/ATAC_unique_read_filt_FoldChange
 
-bedtools slop -i ${outdir}/ATAC_unique_read_filt_FoldChange_FE.bdg -g ${chrsz} -b 0 | ${software_dir}/bedClip stdin ${chrsz} ${outdir}/ATAC_unique_read_filt_FoldChange.fc.signal.bedgraph
+bedtools slop -i ${outdir}/ATAC_unique_read_filt_FoldChange_FE.bdg -g ${CHROM_SIZES} -b 0 | ${SOFTWARE_DIR}/bedClip stdin ${CHROM_SIZES} ${outdir}/ATAC_unique_read_filt_FoldChange.fc.signal.bedgraph
 rm ${outdir}/ATAC_unique_read_filt_FoldChange.FE.bdg
 sort -k1,1 -k2,2n ${outdir}/ATAC_unique_read_filt_FoldChange.fc.signal.bedgraph > ${outdir}/ATAC_unique_read_filt_FoldChange.fc.signal.sorted.bedgraph
 rm ${outdir}/ATAC_unique_read_filt_FoldChange.fc.signal.bedgraph

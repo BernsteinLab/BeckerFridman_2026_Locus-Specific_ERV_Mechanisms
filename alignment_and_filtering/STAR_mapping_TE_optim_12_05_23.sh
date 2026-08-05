@@ -14,6 +14,8 @@
 #$ -l h_vmem=60G
 #$ -l h_rt=48:59:00
 
+source "$(dirname "$0")/config.sh"
+
 reuse -q UGER
 reuse -q Python-3.9
 reuse -q GCC-5.2
@@ -21,10 +23,7 @@ reuse -q STAR
 reuse -q Samtools
 
 reuse -q Anaconda3
-source activate /broad/hptmp/dfridman/myenv
-
-trim=/seq/epiprod02/Justin/software/TrimGalore-0.6.7/trim_galore
-# path=/seq/epiprod02/dfridman/Bernstein_lab/public_datasets/non_consortium_GEO_data/HCT116/Ribo-seq/SRR10846534/
+source activate ${CONDA_ENV}
 
 EXPECTED_ARGS=4
 if [ $# -ne $EXPECTED_ARGS ];
@@ -38,7 +37,7 @@ then
 file=${1%.f*q*}
 file=${file##*/}
 file="${PWD}/$file"
-$trim --dont_gzip --path_to_cutadapt ~/.local/bin/cutadapt $1
+${TRIM_GALORE} --dont_gzip --path_to_cutadapt ${CUTADAPT} $1
 echo "$file\_mapping_info" >> $file\_mapping_log.txt
 
 STAR --genomeDir $2 \
@@ -67,7 +66,7 @@ then
 file1=${1%_R1*.f*q*}
 file2=${file1##*/}
 file2="${PWD}/$file2"
-$trim --dont_gzip --path_to_cutadapt ~/.local/bin/cutadapt --paired $1 $file1\_R2.fastq
+${TRIM_GALORE} --dont_gzip --path_to_cutadapt ${CUTADAPT} --paired $1 $file1\_R2.fastq
 echo "$file2\_mapping_info" >> $file2\_mapping_log.txt
 
 STAR --genomeDir $2 \
