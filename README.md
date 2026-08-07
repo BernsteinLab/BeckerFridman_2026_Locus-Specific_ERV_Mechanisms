@@ -15,7 +15,7 @@ of ERVs from families expressed in cancer. Remarkably, we find that only a minor
 is explained by sequence motifs for lineage- and growth-related transcription factors, lost from
 closely related family members, and by permissive chromatin. We show that transcripts initiated from
 competent ERV promoters are translated into antigenic peptides and predict immune infiltration.
-Together, we identify a small subset of ERVs loci that likely drive tumor immunogenicity and their
+Together, we identify a small subset of ERVs that likely drive tumor immunogenicity and their
 regulatory determinants in cancer, which could guide development of clinical biomarkers and
 immunotherapies.
 
