@@ -28,6 +28,10 @@ immunotherapies.
 - `ERV_NanoMAP_analysis/R9.4.1_Post-basecalling_Pipeline/` — equivalent pipeline for R9.4.1 chemistry (Nanopolish), plus methylation visualization
 - `.../annotations/` — custom hg38 ERV provirus annotations (stitched RepeatMasker `-int` repeats with flanking LTRs), 5'LTRs, and promoter windows
 - `ERV_NanoMAP_analysis/Statistics_NanoMAP_Coverage/` — assay QC (read lengths, on-target rates, coverage)
+- `benchmarking/` — validation of NanoMAP against orthogonal assays: CpG methylation vs. ENCODE WGBS
+  (A549), accessibility vs. ENCODE ATAC-seq over 500 bp windows in peaks (HCT116), and accessibility
+  vs. Fiber-seq FIRE scores over ENCODE cCREs and ERV proviruses (GM12878);
+  `ENCODE_WGBS_processing.py` prepares strand-merged, coverage-filtered bedMethyl tables
 - `Sequence_Correction_using_Variants/` — NanoMAP-corrected reference genomes and per-ERV sequences from Clair3 variants
 
 **Sequence and motif analysis**
