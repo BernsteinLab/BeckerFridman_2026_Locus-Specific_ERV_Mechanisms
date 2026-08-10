@@ -56,6 +56,14 @@ immunotherapies.
 
 **Genetics and tumor immunity**
 - `ImmuneQTL_analysis/` — ERV recombination polymorphisms from the Human Pangenome, LD proxy SNP identification, TCGA genotype–immune infiltration analysis, and per-cohort GSEA
+- `immune_correlates/` — association of ERV expression with tumor immune infiltration.
+  `Expression_by_Immune_Infiltrate_Correlation.py` computes per-locus Pearson/Spearman correlations
+  between TPM and TIMER2.0 immune deconvolution scores with BH-adjusted p-values;
+  `Immune_Infiltrate_Aggregate_HERVH_Analysis_Final.ipynb` relates aggregate competent- vs.
+  readthrough-HERVH expression to immune infiltration in TCGA COAD (PCA, multivariable regression);
+  `TCGA_COAD_Immune_Infiltrate_Heatmaps_R.ipynb` draws the per-locus correlation heatmaps;
+  `Immune_cell_ERV_expression_FINAL.ipynb` quantifies ERV expression in ENCODE primary immune cells
+  versus colon cancer lines; `GSVA_CCLE.ipynb` runs GSVA of immune gene sets across CCLE lines
 
 ## Data availability
 
