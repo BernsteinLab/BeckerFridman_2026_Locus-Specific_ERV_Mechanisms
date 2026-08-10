@@ -71,7 +71,7 @@ motifs, and the bias-corrected model should learn TF motifs and retain no residu
 
 Steps 5 and 6 predict on the NanoMAP SNV-corrected reference genomes rather than hg38, so that
 non-reference sequence variation in each cell line is accounted for. Those genomes are built by
-`../Sequence_Correction_using_Variants/alternatereference.sh` from Clair3 homozygous SNV calls.
+`../ERV_NanoMAP/Sequence_Correction_using_Variants/alternatereference.sh` from Clair3 homozygous SNV calls.
 
 `chrombpnet modisco_motifs` is deprecated upstream; de novo motif discovery should use
 [tfmodisco-lite](https://github.com/jmschrei/tfmodisco-lite) directly.

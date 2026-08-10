@@ -21,7 +21,10 @@ immunotherapies.
 
 ## Contents
 
-**ERV NanoMAP**
+Analysis directories are grouped into five top-level folders. Paths in each section below are
+relative to that folder.
+
+### `ERV_NanoMAP/`
 - `Guide_Design_Pipeline_for_NanoMAP_library/` — design of the pooled 64-sgRNA library targeting 9 ERV clades
 - `ERV_NanoMAP_analysis/Basecalling/` — WDL workflows for GPU basecalling (Dorado, Guppy)
 - `ERV_NanoMAP_analysis/R10.4.1_Post-basecalling_Pipeline/` — read filtering, CpG/GpC methylation calling, covered-domain calling, accessibility signal, per-ERV promoter accessibility z-scores; `example_R10.4.1.sh` runs the full pipeline
@@ -33,8 +36,10 @@ immunotherapies.
   vs. Fiber-seq FIRE scores over ENCODE cCREs and ERV proviruses (GM12878);
   `ENCODE_WGBS_processing.py` prepares strand-merged, coverage-filtered bedMethyl tables
 - `Sequence_Correction_using_Variants/` — NanoMAP-corrected reference genomes and per-ERV sequences from Clair3 variants
+- `weighted_mean.bedgraph.py` — shared utility: interval-length-weighted mean of a bedGraph signal over
+  annotated features (used by `Sequence_and_Motif_Analysis/mappability/` and `RNA_and_Chromatin_Analysis/ATAC/`)
 
-**Sequence and motif analysis**
+### `Sequence_and_Motif_Analysis/`
 - `MSA_and_Phylogenetic_Analysis/` — MAFFT/PRANK alignment and ML phylogeny of HERVH LTR7-type 5'LTRs
 - `Competent_annotation/` — BLAST identification of the 44 bp LTR7 insertion and classification of competent HERVH and solo-LTR7 loci by intact KLF/TEAD motifs
 - `Sequence_Variation_Rate_from_Consensus/` — per-nucleotide variation relative to the accessible-locus consensus
@@ -42,11 +47,11 @@ immunotherapies.
 - `Custom_ORF_database/` — ORF translation of corrected ERV sequences for immunopeptidomics search
 - `mappability/` — Umap k100 mappability over ERV promoters
 
-**Sequence-to-function deep learning**
-- `ChromBPNet/` — bias-factorized ChromBPNet models trained on ENCODE ATAC-seq (HCT116, A549): input preprocessing, Tn5 bias and bias-corrected model training, and predicted accessibility and DeepSHAP contribution scores over ERV promoters on NanoMAP-corrected genomes; `example_ChromBPNet.sh` runs the full pipeline
-- `ChromBPNet/*.ipynb` — BED10 prediction windows over ERV 5' ends and upstream sequence; nucleotide contribution logos for seqlet identification and JASPAR motif matching
+### `ChromBPNet/` — sequence-to-function deep learning
+- bias-factorized ChromBPNet models trained on ENCODE ATAC-seq (HCT116, A549): input preprocessing, Tn5 bias and bias-corrected model training, and predicted accessibility and DeepSHAP contribution scores over ERV promoters on NanoMAP-corrected genomes; `example_ChromBPNet.sh` runs the full pipeline
+- `*.ipynb` — BED10 prediction windows over ERV 5' ends and upstream sequence; nucleotide contribution logos for seqlet identification and JASPAR motif matching
 
-**RNA and chromatin analysis**
+### `RNA_and_Chromatin_Analysis/`
 - `alignment_and_filtering/` — STAR (TE-optimized) and Bowtie2 mapping with post-alignment processing
 - `ATAC/` — unique-read peak calling and ATAC signal over ERV promoters
 - `LongReadRNA_Analysis/` — PacBio Iso-Seq pipeline and quantification of ERV-initiated transcripts
@@ -54,7 +59,7 @@ immunotherapies.
 - `DNMT1i_Analysis/` — DESeq2 and figures for DNMT1 inhibitor (GSK3685032) vs. DMSO
 - `TCGA_RNA_analysis/` — GDC download, reprocessing, featureCounts over ERVs and RefSeq exons, aggregate TPM across competent HERVH loci
 
-**Genetics and tumor immunity**
+### `Genetics_and_Tumor_Immunity/`
 - `ImmuneQTL_analysis/` — ERV recombination polymorphisms from the Human Pangenome, LD proxy SNP identification, TCGA genotype–immune infiltration analysis, and per-cohort GSEA
 - `immune_correlates/` — association of ERV expression with tumor immune infiltration.
   `Expression_by_Immune_Infiltrate_Correlation.py` computes per-locus Pearson/Spearman correlations

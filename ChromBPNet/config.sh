@@ -59,7 +59,7 @@ BIAS_MODEL="${BIAS_OUTDIR}/models/${BIAS_CELL}_bias.h5"
 CHROMBPNET_OUTDIR="${WORKDIR}/${CELL}_chrombpnet_model"
 
 # NanoMAP SNV-corrected genome, from
-# ../Sequence_Correction_using_Variants/alternatereference.sh. Substituted for
+# ../ERV_NanoMAP/Sequence_Correction_using_Variants/alternatereference.sh. Substituted for
 # hg38 at prediction time so non-reference variation is accounted for.
 GENOME_CORRECTED="${DOWNLOADS}/${SNV_GENOME}"
 
