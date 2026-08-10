@@ -36,8 +36,6 @@ relative to that folder.
   vs. Fiber-seq FIRE scores over ENCODE cCREs and ERV proviruses (GM12878);
   `ENCODE_WGBS_processing.py` prepares strand-merged, coverage-filtered bedMethyl tables
 - `Sequence_Correction_using_Variants/` — NanoMAP-corrected reference genomes and per-ERV sequences from Clair3 variants
-- `weighted_mean.bedgraph.py` — shared utility: interval-length-weighted mean of a bedGraph signal over
-  annotated features (used by `Sequence_and_Motif_Analysis/mappability/` and `RNA_and_Chromatin_Analysis/ATAC/`)
 
 ### `Sequence_and_Motif_Analysis/`
 - `MSA_and_Phylogenetic_Analysis/` — MAFFT/PRANK alignment and ML phylogeny of HERVH LTR7-type 5'LTRs
@@ -53,7 +51,9 @@ relative to that folder.
 
 ### `RNA_and_Chromatin_Analysis/`
 - `alignment_and_filtering/` — STAR (TE-optimized) and Bowtie2 mapping with post-alignment processing
-- `ATAC/` — unique-read peak calling and ATAC signal over ERV promoters
+- `ATAC/` — unique-read peak calling and ATAC signal over ERV promoters;
+  `weighted_mean.bedgraph.py` is a shared utility that takes the interval-length-weighted mean of a
+  bedGraph signal over annotated features (also called by `Sequence_and_Motif_Analysis/mappability/`)
 - `LongReadRNA_Analysis/` — PacBio Iso-Seq pipeline and quantification of ERV-initiated transcripts
 - `SalmonTE/` — family-level TE quantification in CCLE lines
 - `DNMT1i_Analysis/` — DESeq2 and figures for DNMT1 inhibitor (GSK3685032) vs. DMSO
