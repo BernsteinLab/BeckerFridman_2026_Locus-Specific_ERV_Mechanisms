@@ -2,7 +2,7 @@
 
 Analysis code for Becker J.S.\*, Fridman D.\*, Jiang Q., Natarajan M., Dong K., Sun G., Lippincott I.E.,
 Clauser K.R., Sellars M.C., Burn A., Casaní-Galdón S., Mattei E., Shoresh N., Wu C.J., Abelin J.G.,
-Carr S.A., Burns K.H., Kaelin W.G. Jr., Bernstein B.E. (2025). \*Equal contribution.
+Carr S.A., Burns K.H., Kaelin W.G. Jr., Bernstein B.E. (2026). \*Equal contribution.
 
 ## Summary
 
@@ -78,7 +78,7 @@ ERV NanoMAP sequencing data are deposited in GEO under accession
 sequence variants (VCF), and NanoMAP-corrected ERV sequences (FASTA) for HCT116 and A549 are
 available on Zenodo ([10.5281/zenodo.17849168](https://doi.org/10.5281/zenodo.17849168)). Short-read
 and long-read RNA sequencing data generated for this study are available at GEO accessions GSE342280
-GSE342057, respectively. Public datasets reanalyzed here are listed in the STAR Methods Key Resources Table.
+and GSE342057, respectively. Public datasets reanalyzed here are listed in the STAR Methods Key Resources Table.
 
 ## Notes
 
