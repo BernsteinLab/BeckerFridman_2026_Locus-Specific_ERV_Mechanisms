@@ -41,7 +41,7 @@ relative to that folder.
 - `MSA_and_Phylogenetic_Analysis/` — MAFFT/PRANK alignment and ML phylogeny of HERVH LTR7-type 5'LTRs
 - `Competent_annotation/` — BLAST identification of the 44 bp LTR7 insertion and classification of competent HERVH and solo-LTR7 loci by intact KLF/TEAD motifs
 - `Sequence_Variation_Rate_from_Consensus/` — per-nucleotide variation relative to the accessible-locus consensus
-- `HERVK_accessibility_by_HNF1_motif` — filtering of NanoMAP accessibility data for HERVK LTR5_Hs promoters classified by HNF1 motif status
+- `HERVK_accessibility_by_HNF1_motif/` — filtering of NanoMAP accessibility data for HERVK LTR5_Hs promoters classified by HNF1 motif status
 - `AP1_Motif_Analysis/` — FIMO AP-1 motif calling in HERVIP (LTR10) promoters vs. accessibility
 - `Custom_ORF_database/` — ORF translation of corrected ERV sequences for immunopeptidomics search
 - `mappability/` — Umap k100 mappability over ERV promoters
@@ -76,8 +76,9 @@ relative to that folder.
 ERV NanoMAP sequencing data are deposited in GEO under accession
 [GSE311293](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE311293). Archived code, NanoMAP
 sequence variants (VCF), and NanoMAP-corrected ERV sequences (FASTA) for HCT116 and A549 are
-available on Zenodo ([10.5281/zenodo.17849168](https://doi.org/10.5281/zenodo.17849168)). Public
-datasets reanalyzed here are listed in the STAR Methods Key Resources Table.
+available on Zenodo ([10.5281/zenodo.17849168](https://doi.org/10.5281/zenodo.17849168)). Short-read
+and long-read RNA sequencing data generated for this study are available at GEO accessions GSE342280
+GSE342057, respectively. Public datasets reanalyzed here are listed in the STAR Methods Key Resources Table.
 
 ## Notes
 
