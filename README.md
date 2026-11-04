@@ -41,6 +41,7 @@ relative to that folder.
 - `MSA_and_Phylogenetic_Analysis/` — MAFFT/PRANK alignment and ML phylogeny of HERVH LTR7-type 5'LTRs
 - `Competent_annotation/` — BLAST identification of the 44 bp LTR7 insertion and classification of competent HERVH and solo-LTR7 loci by intact KLF/TEAD motifs
 - `Sequence_Variation_Rate_from_Consensus/` — per-nucleotide variation relative to the accessible-locus consensus
+- `HERVK_accessibility_by_HNF1_motif` — filtering of NanoMAP accessibility data for HERVK LTR5_Hs promoters classified by HNF1 motif status
 - `AP1_Motif_Analysis/` — FIMO AP-1 motif calling in HERVIP (LTR10) promoters vs. accessibility
 - `Custom_ORF_database/` — ORF translation of corrected ERV sequences for immunopeptidomics search
 - `mappability/` — Umap k100 mappability over ERV promoters
@@ -55,7 +56,7 @@ relative to that folder.
   `weighted_mean.bedgraph.py` is a shared utility that takes the interval-length-weighted mean of a
   bedGraph signal over annotated features (also called by `Sequence_and_Motif_Analysis/mappability/`)
 - `LongReadRNA_Analysis/` — PacBio Iso-Seq pipeline and quantification of ERV-initiated transcripts
-- `SalmonTE/` — family-level TE quantification in CCLE lines
+- `SalmonTE_FamilyLevel/` — family-level TE quantification in CCLE lines
 - `DNMT1i_Analysis/` — DESeq2 and figures for DNMT1 inhibitor (GSK3685032) vs. DMSO
 - `TCGA_RNA_analysis/` — GDC download, reprocessing, featureCounts over ERVs and RefSeq exons, aggregate TPM across competent HERVH loci
 
