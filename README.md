@@ -55,6 +55,11 @@ relative to that folder.
 - `ATAC/` — unique-read peak calling and ATAC signal over ERV promoters;
   `weighted_mean.bedgraph.py` is a shared utility that takes the interval-length-weighted mean of a
   bedGraph signal over annotated features (also called by `Sequence_and_Motif_Analysis/mappability/`)
+- `ChIP/` — aggregate ChIP-seq profiles over HERVH 5'LTRs: KLF5 (LoVo; log2 ChIP/H3 via bamCompare)
+  and TEAD4 (HCT116; ENCODE signal p-value) at accessible competent vs. non-competent loci, and
+  H3K9me3 (HCT116; ENCODE fold over input) at accessible vs. closed competent loci; deepTools
+  computeMatrix (scale-regions) and plotProfile, with the region BEDs in `regions/`;
+  `example_ChIP.sh` runs all three
 - `LongReadRNA_Analysis/` — PacBio Iso-Seq pipeline and quantification of ERV-initiated transcripts
 - `SalmonTE_FamilyLevel/` — family-level TE quantification in CCLE lines
 - `DNMT1i_Analysis/` — DESeq2 and figures for DNMT1 inhibitor (GSK3685032) vs. DMSO
