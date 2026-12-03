@@ -1,5 +1,5 @@
 #!/bin/bash
-# These example commands generate the aggregate ChIP-seq profiles over HERVH
+# These example commands generate and test the aggregate ChIP-seq profiles over HERVH
 # 5'LTRs: KLF5 (LoVo) and TEAD4 (HCT116) binding at accessible competent vs.
 # non-competent loci (Figure S4J-K), and H3K9me3 (HCT116) at accessible (n=7)
 # vs. closed (n=28) competent loci (Figure S3M).
@@ -43,6 +43,11 @@ qsub ${script_dir}/DeepTools_PlotProfile.sh \
 	${TF_OUT_DIR}/matrix1_LoVo_KLF5_vs_H3_accessible_vs_NON-competent.Scaled_regions.mat.gz \
 	${TF_OUT_DIR}/competent_HERVH_KLF5_vs_H3_accessible_vs_NON-competent_binding_Scaled_regions
 
+# Significance: summed signal over the scaled LTR body (bins 100:200)
+python ${script_dir}/profile_significance.py \
+	${TF_OUT_DIR}/matrix1_LoVo_KLF5_vs_H3_accessible_vs_NON-competent.Scaled_regions.mat.gz 100:200
+# 		-> n=15 vs. 971: U = 13533, p = 1.11e-08
+
 ###############################################################################
 # TEAD4 ChIP-seq in HCT116: ENCODE signal p-value bigWig (ENCSR000BVJ)
 
@@ -57,6 +62,10 @@ qsub ${script_dir}/DeepTools_readDist_w_options.sh --N_regions 2 \
 qsub ${script_dir}/DeepTools_PlotProfile.sh \
 	${TF_OUT_DIR}/matrix1_HCT116_TEAD4_vs_Control_SignalPValue.Scaled_regions.mat.gz \
 	${TF_OUT_DIR}/competent_HERVH_TEAD4_SignalPValue_binding_Scaled_regions
+
+python ${script_dir}/profile_significance.py \
+	${TF_OUT_DIR}/matrix1_HCT116_TEAD4_vs_Control_SignalPValue.Scaled_regions.mat.gz 100:200
+# 		-> n=6 vs. 986: U = 4724, p = 0.0113
 
 ###############################################################################
 # H3K9me3 ChIP-seq in HCT116: ENCODE fold-over-input bigWig (ENCSR179BUC).
@@ -75,6 +84,12 @@ qsub ${script_dir}/DeepTools_PlotProfile.sh \
 	${EPI_OUT_DIR}/HCT116_H3K9me3_FoldOverControl_competent_HERVH_all_37Loci_V2annot_acc_vs_inacc_07-16-26.Scaled_regions.mat.gz \
 	${EPI_OUT_DIR}/HCT116_H3K9me3_FoldOverControl_competent_HERVH_all_37Loci_V2annot_acc_vs_inacc_Scaled_regions_Profile
 
+# Significance: summed signal over the upstream flank and region body (bins 0:200)
+python ${script_dir}/profile_significance.py \
+	${EPI_OUT_DIR}/HCT116_H3K9me3_FoldOverControl_competent_HERVH_all_37Loci_V2annot_acc_vs_inacc_07-16-26.Scaled_regions.mat.gz 0:200
+# 		-> n=7 vs. 28: U = 41, p = 0.0173
+
 # computeMatrix defaults in DeepTools_readDist_w_options.sh match the methods:
 # scale-regions, 1 kb body, +/- 1 kb flanks, 10 bp bins, --missingDataAsZero
-# --skipZeros. plotProfile reports mean +/- SEM.
+# --skipZeros. plotProfile reports mean +/- SEM. profile_significance.py
+# (two-sided Mann-Whitney U) needs pandas and scipy in ${CONDA_ENV}.
