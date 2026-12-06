@@ -31,7 +31,7 @@ relative to that folder.
 ### `ERV_NanoMAP/`
 - `Guide_Design_Pipeline_for_NanoMAP_library/` — design of the pooled 64-sgRNA library targeting 9 ERV clades
 - `ERV_NanoMAP_analysis/Basecalling/` — WDL workflows for GPU basecalling (Dorado, Guppy)
-- `ERV_NanoMAP_analysis/R10.4.1_Post-basecalling_Pipeline/` — read filtering, CpG/GpC methylation calling, covered-domain calling, accessibility signal, per-ERV promoter accessibility z-scores; `example_R10.4.1.sh` runs the full pipeline
+- `ERV_NanoMAP_analysis/R10.4.1_Post-basecalling_Pipeline/` — read filtering, CpG/GpC methylation calling, covered-domain calling, accessibility signal, per-ERV promoter accessibility z-scores, quantifying CpG methylation over ERV promoters; `example_R10.4.1.sh` runs the full pipeline
 - `ERV_NanoMAP_analysis/R9.4.1_Post-basecalling_Pipeline/` — equivalent pipeline for R9.4.1 chemistry (Nanopolish), plus methylation visualization
 - `.../annotations/` — custom hg38 ERV provirus annotations (stitched RepeatMasker `-int` repeats with flanking LTRs), 5'LTRs, and promoter windows
 - `ERV_NanoMAP_analysis/Statistics_NanoMAP_Coverage/` — assay QC (read lengths, on-target rates, coverage)
