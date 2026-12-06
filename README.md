@@ -21,8 +21,12 @@ immunotherapies.
 
 ## Contents
 
-Analysis directories are grouped into five top-level folders. Paths in each section below are
+Analysis directories are grouped into six top-level folders. Paths in each section below are
 relative to that folder.
+
+### `Custom_ERV_Annotations/`
+- `annotate_ERV_proviruses.sh` - pipeline for custom annotation of ERV proviruses by stitching together RepeatMasker LTR repeats
+- `annotations/LTR.elements.hg38_RepeatMasker_2021-08-13.bed` - input BED file of LTR repeats from hg38 RepeatMasker
 
 ### `ERV_NanoMAP/`
 - `Guide_Design_Pipeline_for_NanoMAP_library/` — design of the pooled 64-sgRNA library targeting 9 ERV clades
