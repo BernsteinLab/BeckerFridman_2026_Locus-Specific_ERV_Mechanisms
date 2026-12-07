@@ -15,9 +15,9 @@ COHORT="PRAD"
 PROJECT_DIR="/seq/epiprod02/dfridman/Bernstein_lab"
 SOFTWARE_DIR="${PROJECT_DIR}/software"
 
-# Cluster copy of this pipeline directory. The iterator scripts (steps 2 and 5)
-# submit their sibling script and Python helper from here by absolute path.
-SCRIPTS_DIR="${PROJECT_DIR}/scripts/TCGA_analysis_pipeline"
+# This pipeline directory. Steps 2, 4 and 5 submit their sibling scripts and
+# Python helpers from here by absolute path.
+SCRIPTS_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
 # GDC controlled-access data, one subdirectory per TCGA cohort
 TCGA_DIR="${PROJECT_DIR}/public_datasets/TCGA/Controlled_Access"
@@ -55,7 +55,7 @@ PARENT_DIRECTORY="${SCRATCH_DIR}/${COHORT}/RNA_seq/bam"
 OUT_DIRECTORY="${COHORT_DIR}/primary_tumor/bam/"
 
 # Set the path to the BAM processing script (step 3), submitted once per BAM
-BAM_PROCESSING_SCRIPT="${SCRIPTS_DIR}/TCGA_post_alignment_processing.sh"
+BAM_PROCESSING_SCRIPT="${SCRIPTS_DIR}/3_TCGA_post_alignment_processing.sh"
 
 # Filter for unique reads only
 FILTER_TYPE="unique"
@@ -70,6 +70,13 @@ PICARD="/seq/software/picard-public/current/picard.jar"
 
 FEATURE_COUNTS_SCRIPT="${SCRIPTS_DIR}/feature_counts.sh"
 COUNTS_TO_FPKM_SCRIPT="${SCRIPTS_DIR}/Counts_to_FPKM.sh"
+COUNTS_TO_FPKM_PY="${SCRIPTS_DIR}/Counts_to_FPKM.py"
+
+# subread 2.0.3
+FEATURECOUNTS="/seq/epiprod02/Justin/software/subread-2.0.3-Linux-x86_64/bin/featureCounts"
+
+# Python environment for Counts_to_FPKM.py (pandas, numpy)
+CONDA_ENV="/seq/epiprod02/dfridman/myenv"
 
 # featureCounts SAF annotation combining RefSeq NM features with RepeatMasker
 # ERV proviruses, minus the ERVs that overlap those features

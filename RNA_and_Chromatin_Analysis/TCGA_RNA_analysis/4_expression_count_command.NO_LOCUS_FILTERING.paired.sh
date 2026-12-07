@@ -9,11 +9,8 @@ feature_counts_job_ID=$(qsub ${FEATURE_COUNTS_SCRIPT} \
        --OUT ${OUT})
 feature_counts_job_ID=$(echo "$feature_counts_job_ID" | awk '{print $3}')
 
-# Wait for both jobs to complete
-echo "Waiting for job 1 (ID: $feature_counts_job_ID) to complete..."
+echo "Counts_to_FPKM.sh held until featureCounts job ${feature_counts_job_ID} completes"
 
-# If both jobs completed successfully, run another script
-    # Run another script that depends on the output of script1.sh and script2.sh
     qsub -hold_jid $feature_counts_job_ID ${COUNTS_TO_FPKM_SCRIPT} --counts ${OUT} \
     					--sample_sheet ${SAMPLE_SHEET} \
 					--out_dir ${FPKM_OUT_DIR} \
