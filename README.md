@@ -29,7 +29,7 @@ relative to that folder.
 - `annotations/LTR.elements.hg38_RepeatMasker_2021-08-13.bed` - input BED file of LTR repeats from hg38 RepeatMasker
 
 ### `ERV_NanoMAP/`
-NOTE: Substantial code for Basecalling and Post-basecalling pipelines were contributed by Kevin Dong (kdong2395), adapted from prior work (Battaglia et al, 2022 Nature Genetics - see https://github.com/BernsteinLab/targetedNOMe_2022).
+Note: Code for Basecalling and Post-basecalling pipelines was partly adapted from prior work (Battaglia et al, 2022 Nature Genetics - see https://github.com/BernsteinLab/targetedNOMe_2022 by kdong2395).
 - `ERV_NanoMAP_analysis/Basecalling/` — WDL workflows for GPU basecalling (Dorado, Guppy)
 - `ERV_NanoMAP_analysis/R10.4.1_Post-basecalling_Pipeline/` — read filtering, CpG/GpC methylation calling, covered-domain calling, accessibility signal, per-ERV promoter accessibility z-scores, quantifying CpG methylation over ERV promoters; `example_R10.4.1.sh` runs the full pipeline
 - `ERV_NanoMAP_analysis/R9.4.1_Post-basecalling_Pipeline/` — equivalent pipeline for R9.4.1 chemistry (Nanopolish), plus methylation visualization
