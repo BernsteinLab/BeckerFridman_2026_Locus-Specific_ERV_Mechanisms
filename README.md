@@ -29,12 +29,12 @@ relative to that folder.
 - `annotations/LTR.elements.hg38_RepeatMasker_2021-08-13.bed` - input BED file of LTR repeats from hg38 RepeatMasker
 
 ### `ERV_NanoMAP/`
-- `Guide_Design_Pipeline_for_NanoMAP_library/` — design of the pooled 64-sgRNA library targeting 9 ERV clades
+NOTE: Substantial code for Basecalling and Post-basecalling pipelines were contributed by Kevin Dong (kdong2395), adapted from prior work (Battaglia et al, 2022 Nature Genetics - see https://github.com/BernsteinLab/targetedNOMe_2022).
 - `ERV_NanoMAP_analysis/Basecalling/` — WDL workflows for GPU basecalling (Dorado, Guppy)
 - `ERV_NanoMAP_analysis/R10.4.1_Post-basecalling_Pipeline/` — read filtering, CpG/GpC methylation calling, covered-domain calling, accessibility signal, per-ERV promoter accessibility z-scores, quantifying CpG methylation over ERV promoters; `example_R10.4.1.sh` runs the full pipeline
 - `ERV_NanoMAP_analysis/R9.4.1_Post-basecalling_Pipeline/` — equivalent pipeline for R9.4.1 chemistry (Nanopolish), plus methylation visualization
-- `.../annotations/` — custom hg38 ERV provirus annotations (stitched RepeatMasker `-int` repeats with flanking LTRs), 5'LTRs, and promoter windows
 - `ERV_NanoMAP_analysis/Statistics_NanoMAP_Coverage/` — assay QC (read lengths, on-target rates, coverage)
+- `Guide_Design_Pipeline_for_NanoMAP_library/` — design of the pooled 64-sgRNA library targeting 9 ERV clades
 - `benchmarking/` — validation of NanoMAP against orthogonal assays: CpG methylation vs. ENCODE WGBS
   (A549), accessibility vs. ENCODE ATAC-seq over 500 bp windows in peaks (HCT116), and accessibility
   vs. Fiber-seq FIRE scores over ENCODE cCREs and ERV proviruses (GM12878);
