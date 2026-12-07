@@ -4,6 +4,8 @@ Analysis code for Becker J.S.\*, Fridman D.\*, Jiang Q., Natarajan M., Dong K., 
 Clauser K.R., Sellars M.C., Burn A., Casaní-Galdón S., Mattei E., Shoresh N., Wu C.J., Abelin J.G.,
 Carr S.A., Burns K.H., Kaelin W.G. Jr., Bernstein B.E. (2026). \*Equal contribution.
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.17849169.svg)](https://doi.org/10.5281/zenodo.17849169)
+
 ## Summary
 
 Endogenous retroviruses (ERVs) are repetitive elements whose transcriptional reactivation is
