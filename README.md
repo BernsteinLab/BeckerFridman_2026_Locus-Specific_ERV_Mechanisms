@@ -35,6 +35,7 @@ Note: Code for Basecalling and Post-basecalling pipelines was partly adapted fro
 - `ERV_NanoMAP_analysis/R9.4.1_Post-basecalling_Pipeline/` — equivalent pipeline for R9.4.1 chemistry (Nanopolish), plus methylation visualization
 - `ERV_NanoMAP_analysis/Sequence_Correction_using_Variants/` — calling non-reference variants with Clair3; preparing NanoMAP-corrected reference genomes and ERV sequences
 - `ERV_NanoMAP_analysis/Statistics_NanoMAP_Coverage/` — assay QC (read lengths, on-target rates, coverage)
+- `ERV_NanoMAP_analysis/Untargeted_NanoMAP/DividingCoveredDomains_intoSubgenomes/` — dividing the covered genomic regions among 'sub-genomes' of roughly equal size (to enable parallelization for genome-wide NanoMAP accessibility analysis)
 - `Guide_Design_Pipeline_for_NanoMAP_library/` — design of the pooled 64-sgRNA library targeting 9 ERV clades
 - `benchmarking/` — validation of NanoMAP against orthogonal assays: CpG methylation vs. ENCODE WGBS (A549),
   accessibility vs. ENCODE ATAC-seq over 500 bp windows in peaks (HCT116), and accessibility vs. Fiber-seq FIRE scores
