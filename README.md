@@ -33,13 +33,12 @@ NOTE: Substantial code for Basecalling and Post-basecalling pipelines were contr
 - `ERV_NanoMAP_analysis/Basecalling/` — WDL workflows for GPU basecalling (Dorado, Guppy)
 - `ERV_NanoMAP_analysis/R10.4.1_Post-basecalling_Pipeline/` — read filtering, CpG/GpC methylation calling, covered-domain calling, accessibility signal, per-ERV promoter accessibility z-scores, quantifying CpG methylation over ERV promoters; `example_R10.4.1.sh` runs the full pipeline
 - `ERV_NanoMAP_analysis/R9.4.1_Post-basecalling_Pipeline/` — equivalent pipeline for R9.4.1 chemistry (Nanopolish), plus methylation visualization
+- `ERV_NanoMAP_analysis/Sequence_Correction_using_Variants/` — preparing NanoMAP-corrected reference genomes and ERV sequences from Clair3 variants
 - `ERV_NanoMAP_analysis/Statistics_NanoMAP_Coverage/` — assay QC (read lengths, on-target rates, coverage)
 - `Guide_Design_Pipeline_for_NanoMAP_library/` — design of the pooled 64-sgRNA library targeting 9 ERV clades
-- `benchmarking/` — validation of NanoMAP against orthogonal assays: CpG methylation vs. ENCODE WGBS
-  (A549), accessibility vs. ENCODE ATAC-seq over 500 bp windows in peaks (HCT116), and accessibility
-  vs. Fiber-seq FIRE scores over ENCODE cCREs and ERV proviruses (GM12878);
-  `ENCODE_WGBS_processing.py` prepares strand-merged, coverage-filtered bedMethyl tables
-- `Sequence_Correction_using_Variants/` — NanoMAP-corrected reference genomes and per-ERV sequences from Clair3 variants
+- `benchmarking/` — validation of NanoMAP against orthogonal assays: CpG methylation vs. ENCODE WGBS (A549),
+  accessibility vs. ENCODE ATAC-seq over 500 bp windows in peaks (HCT116), and accessibility vs. Fiber-seq FIRE scores
+  over ENCODE cCREs and ERV proviruses (GM12878); `ENCODE_WGBS_processing.py` prepares strand-merged, coverage-filtered bedMethyl tables.
 
 ### `Sequence_and_Motif_Analysis/`
 - `MSA_and_Phylogenetic_Analysis/` — MAFFT/PRANK alignment and ML phylogeny of HERVH LTR7-type 5'LTRs
