@@ -36,5 +36,6 @@ ${script_dir}/4_compute_ERV_promoter_accessibility.sh ${PREFIX}_open_runs.bw > c
 
 ${script_dir}/5_cpg_methylation_analysis_and_visualization.sh ${PREFIX}.filtered.ignoredH.bam 5 ${genome_fasta} \
 	${gcg_motifs} ${BSgenome} > cpg_methylation_analysis_${PREFIX}.log 2>&1
+#		-> results files in directory: ../methylation_cpggpc
 # 		-> produces table of Average CpG methylation per ERV promoter: ${PREFIX}_CpGMethylationRates_AveragePerERVpromoter.AtLeast5Calls.AtLeast1Site.txt
 #		-> produces methylation tracks, eg: ${PREFIX}.CpG_methylation_Pileups.75pM-60pC.withoutGCGs.StrandsCombined.AtLeast5Calls_smooth.tdf
